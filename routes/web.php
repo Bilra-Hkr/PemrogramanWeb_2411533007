@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\StudentController;
 
 Route::get('/', function () {
-    return redirect()->route('mahasiswa.index');
+    return redirect()->route('students.index');
 });
 
-Route::resource('mahasiswa', MahasiswaController::class);
+Route::get('/latihan', [StudentController::class, 'latihan']);
+
+Route::resource('students', StudentController::class);
